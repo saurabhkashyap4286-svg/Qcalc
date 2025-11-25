@@ -14,13 +14,14 @@ public class StandardCalculatorTest {
         standardCalculator = new StandardCalculator();
     }
 
+    // ----------------------- INTEGER TESTS -----------------------------
 
     @Test
     @DisplayName("Test Addition of Two Integers")
     void testAdditionOperation() {
         standardCalculator.add(1, 1);
         double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(2, actualResult);
+        Assertions.assertEquals(2.0, actualResult);
     }
 
     @Test
@@ -28,7 +29,7 @@ public class StandardCalculatorTest {
     void testSubtractionOperation() {
         standardCalculator.subtract(5, 3);
         double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(2, actualResult);
+        Assertions.assertEquals(2.0, actualResult);
     }
 
     @Test
@@ -36,7 +37,7 @@ public class StandardCalculatorTest {
     void testMultiplicationOperation() {
         standardCalculator.multiply(2, 4);
         double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(8, actualResult);
+        Assertions.assertEquals(8.0, actualResult);
     }
 
     @Test
@@ -44,8 +45,10 @@ public class StandardCalculatorTest {
     void testDivisionOperation() {
         standardCalculator.divide(10, 2);
         double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(5, actualResult);
+        Assertions.assertEquals(5.0, actualResult);
     }
+
+    // -------------------- DOUBLE (FLOATING POINT) TESTS ----------------
 
     @Test
     @DisplayName("Test Addition of Two Doubles")
