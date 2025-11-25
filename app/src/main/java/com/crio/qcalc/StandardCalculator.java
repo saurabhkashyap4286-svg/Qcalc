@@ -2,13 +2,13 @@ package com.crio.qcalc;
 
 public class StandardCalculator {
 
-    private int result;
+    private double result;
 
-    public int getResult() {
+    public double getResult() {
         return result;
     }
 
-    public void setResult(int value) {
+    public void setResult(double value) {
         this.result = value;
     }
 
@@ -17,33 +17,44 @@ public class StandardCalculator {
     }
 
     public void add(int a, int b) {
-        validate(a, b);
         setResult(a + b);
     }
 
-    public void multiply(int a, int b) {
-        validate(a, b);
-        setResult(a * b);
-    }
-
     public void subtract(int a, int b) {
-        validate(a, b);
         setResult(a - b);
     }
 
-    public void divide(int a, int b) {
-        validate(a, b);
+    public void multiply(int a, int b) {
+        setResult(a * b);
+    }
 
+    public void divide(int a, int b) {
         if (b == 0) {
             throw new ArithmeticException("Cannot divide by zero!");
         }
-
         setResult(a / b);
     }
 
-    private void validate(int a, int b) {
-        if (a < -1000000 || a > 1000000 || b < -1000000 || b > 1000000) {
-            throw new IllegalArgumentException("Input numbers out of allowed range!");
+    public void add(double a, double b) {
+        setResult(a + b);
+    }
+
+    public void subtract(double a, double b) {
+        setResult(a - b);
+    }
+
+    public void multiply(double a, double b) {
+        setResult(a * b);
+    }
+
+    public void divide(double a, double b) {
+        if (b == 0.0) {
+            throw new ArithmeticException("Cannot divide by zero!");
         }
+        setResult(a / b);
+    }
+
+    public static void getVersion() {
+        System.out.println("Standard Calculator 1.0");
     }
 }
