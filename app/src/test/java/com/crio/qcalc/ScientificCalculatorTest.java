@@ -1,99 +1,73 @@
 package com.crio.qcalc;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-
 public class ScientificCalculatorTest {
+
     private ScientificCalculator scientificCalculator;
+
     @BeforeEach
-    void setup(){
+    void setup() {
         scientificCalculator = new ScientificCalculator();
     }
 
     @Test
     @DisplayName("Test Sin of given Double")
-    void testSinOperation(){
-        //Arrange
-        double expectedResult = 1.0;
-        //Act
+    void testSinOperation() {
         scientificCalculator.sin(Math.PI / 2);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(1.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Cos of given Double")
-    void testCosOperation(){
-        //Arrange
-        double expectedResult = -1.0;
-        //Act
+    void testCosOperation() {
         scientificCalculator.cos(Math.PI);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(-1.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Tan of given Double")
-    void testTanOperation(){
-        //Arrange
-        double expectedResult = 0;
-        //Act
+    void testTanOperation() {
         scientificCalculator.tan(0);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(0.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Log of given Double")
-    void testLogOperation(){
-        //Arrange
-        double expectedResult = 1;
-        //Act
+    void testLogOperation() {
         scientificCalculator.log(Math.exp(1));
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(1.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Square Root of given Double")
-    void testSquareRootOperation(){
-        //Arrange
-        double expectedResult = 2;
-        //Act
+    void testSquareRootOperation() {
         scientificCalculator.sqrt(4);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(2.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Cube Root of given Double")
-    void testCubeRootOperation(){
-        //Arrange
-        double expectedResult = 2;
-        //Act
+    void testCubeRootOperation() {
         scientificCalculator.cbrt(8);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(2.0, scientificCalculator.getResult());
     }
 
     @Test
     @DisplayName("Test Square of given Double")
-    void testSquareOperation(){
-        //Arrange
-        double expectedResult = 16;
-        //Act
+    void testSquareOperation() {
         scientificCalculator.square(4);
-        double actualResult = scientificCalculator.getResult();
-        //Assert
-        Assertions.assertEquals(expectedResult, actualResult);
+        Assertions.assertEquals(16.0, scientificCalculator.getResult());
     }
 
+    @Test
+    @DisplayName("Test Square Overflow")
+    void testSquareOverflow() {
+        Assertions.assertThrows(ArithmeticException.class, () ->
+            scientificCalculator.square(Double.MAX_VALUE)
+        );
+    }
 }
