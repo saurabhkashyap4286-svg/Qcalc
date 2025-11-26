@@ -16,6 +16,7 @@ public class StandardCalculator {
         this.result = 0;
     }
 
+    // Integer operations
     public void add(int a, int b) {
         setResult(a + b);
     }
@@ -32,16 +33,30 @@ public class StandardCalculator {
         if (b == 0) {
             throw new ArithmeticException("Cannot divide by zero!");
         }
-        // Cast to double to avoid integer division
         setResult((double) a / b);
     }
 
+
+    // Double operations with overflow check
+
     public void add(double a, double b) {
-        setResult(a + b);
+        double result = a + b;
+
+        if (Double.isInfinite(result)) {
+            throw new ArithmeticException("Double overflow");
+        }
+
+        setResult(result);
     }
 
     public void subtract(double a, double b) {
-        setResult(a - b);
+        double result = a - b;
+
+        if (Double.isInfinite(result)) {
+            throw new ArithmeticException("Double overflow");
+        }
+
+        setResult(result);
     }
 
     public void multiply(double a, double b) {
@@ -54,7 +69,6 @@ public class StandardCalculator {
         }
         setResult(a / b);
     }
-
 
 
     public static void getVersion() {

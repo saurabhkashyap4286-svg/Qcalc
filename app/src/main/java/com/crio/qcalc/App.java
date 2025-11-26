@@ -19,7 +19,7 @@ public class App {
 
         System.out.println(new App().getGreeting());
 
-        calc.add(1, 2);
+        calc.add(Double.MAX_VALUE,Double.MAX_VALUE);
         System.out.println(calc.getResult());
         calc.clearResult();
 
