@@ -16,22 +16,6 @@ public class StandardCalculatorTest {
     }
 
     @Test
-    @DisplayName("Test Addition of Two Integers")
-    void testAdditionOperation() {
-        standardCalculator.add(1, 1);
-        double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(2.0, actualResult);
-    }
-
-    @Test
-    @DisplayName("Test Subtraction of Two Integers")
-    void testSubtractionOperation() {
-        standardCalculator.subtract(5, 3);
-        double actualResult = standardCalculator.getResult();
-        Assertions.assertEquals(2.0, actualResult);
-    }
-
-    @Test
     @DisplayName("Test Multiplication of Two Integers")
     void testMultiplicationOperation() {
         standardCalculator.multiply(2, 4);
@@ -46,13 +30,13 @@ public class StandardCalculatorTest {
         double actualResult = standardCalculator.getResult();
         Assertions.assertEquals(5.0, actualResult);
     }
-
     @Test
     @DisplayName("Test Addition Overflow of Two Doubles")
-    void testAdditionOverflowForDoubles() {
-        Assertions.assertThrows(ArithmeticException.class, new Executable() {
+    void testAdditionOverflowForDoubles(){
+        //Assert
+        Assertions.assertThrows(ArithmeticException.class,new Executable(){
             @Override
-            public void execute() throws Throwable {
+            public void execute() throws Throwable{
                 standardCalculator.add(Double.MAX_VALUE, Double.MAX_VALUE);
             }
         });
@@ -71,16 +55,16 @@ public class StandardCalculatorTest {
 
     @Test
     @DisplayName("Test Addition of Two Doubles")
-    void testAdditionOperationForDoubles() {
-        standardCalculator.add(1.0, 1.5);
+    void testAdditionOperationForDoubles(){
+        standardCalculator.add(1.0,1.5);
         double actualResult = standardCalculator.getResult();
         Assertions.assertEquals(2.5, actualResult);
     }
 
     @Test
-    @DisplayName("Test Subtraction of Two Doubles")
-    void testSubtractionOperationForDoubles() {
-        standardCalculator.subtract(10.0, 20.5);
+    @DisplayName("Test Substraction of Two Doubles")
+    void testSubtractionOperationForDoubles(){
+        standardCalculator.subtract(10.0,20.5);
         double actualResult = standardCalculator.getResult();
         Assertions.assertEquals(-10.5, actualResult);
     }
@@ -100,4 +84,22 @@ public class StandardCalculatorTest {
         double actualResult = standardCalculator.getResult();
         Assertions.assertEquals(3.0, actualResult);
     }
+
+    @Test
+    @DisplayName("Test Addition of Two Integers")
+    void testAdditionOperation(){
+        standardCalculator.add(1,1);
+        double actualResult = standardCalculator.getResult();
+        Assertions.assertEquals(2, actualResult);
+    }
+
+    @Test
+    @DisplayName("Test Substraction of Two Integers")
+    void testSubtractionOperation(){
+        standardCalculator.subtract(1,1);
+        double actualResult = standardCalculator.getResult();
+        Assertions.assertEquals(0, actualResult);
+    }
+
+
 }

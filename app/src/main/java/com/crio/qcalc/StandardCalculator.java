@@ -1,8 +1,7 @@
 package com.crio.qcalc;
 
 public class StandardCalculator {
-
-    private double result;
+    protected double result;
 
     public double getResult() {
         return result;
@@ -16,60 +15,68 @@ public class StandardCalculator {
         this.result = 0;
     }
 
-    // Integer operations
-    public void add(int a, int b) {
-        setResult(a + b);
+    public final void add(int num1, int num2) {
+        add((double) num1, (double) num2);
     }
 
-    public void subtract(int a, int b) {
-        setResult(a - b);
+    public final void subtract(int num1, int num2) {
+        subtract((double) num1, (double) num2);
     }
 
-    public void multiply(int a, int b) {
-        setResult(a * b);
+    public final void multiply(int num1, int num2) {
+        multiply((double) num1, (double) num2);
     }
 
-    public void divide(int a, int b) {
-        if (b == 0) {
-            throw new ArithmeticException("Cannot divide by zero!");
-        }
-        setResult((double) a / b);
+    public final void divide(int num1, int num2) {
+        divide((double) num1, (double) num2);
     }
 
-
-    // Double operations with overflow check
-
-    public void add(double a, double b) {
-        double result = a + b;
+    public final void add(double num1, double num2) {
+        double result = num1 + num2;
 
         if (Double.isInfinite(result)) {
             throw new ArithmeticException("Double overflow");
         }
 
-        setResult(result);
+        this.result = result;
     }
 
-    public void subtract(double a, double b) {
-        double result = a - b;
+    public final void subtract(double num1, double num2) {
+        double result = num1 - num2;
 
         if (Double.isInfinite(result)) {
             throw new ArithmeticException("Double overflow");
         }
 
-        setResult(result);
+        this.result = result;
     }
 
-    public void multiply(double a, double b) {
-        setResult(a * b);
+    public final void multiply(double num1, double num2) {
+        double result = num1 * num2;
+
+        if (Double.isInfinite(result)) {
+            throw new ArithmeticException("Double overflow");
+        }
+
+        this.result = result;
     }
 
-    public void divide(double a, double b) {
-        if (b == 0.0) {
+    public final void divide(double num1, double num2) {
+        if (num2 == 0.0) {
             throw new ArithmeticException("Cannot divide by zero!");
         }
-        setResult(a / b);
-    }
 
+        double result = num1 / num2;
+
+        if (Double.isInfinite(result)) {
+            throw new ArithmeticException("Double overflow");
+        }
+
+        this.result = result;
+    }
+    public void printResult() {
+        System.out.println("Standard Calculator Result:" + result);
+    }
 
     public static void getVersion() {
         System.out.println("Standard Calculator 1.0");
