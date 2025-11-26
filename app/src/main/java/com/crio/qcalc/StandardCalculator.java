@@ -16,8 +16,6 @@ public class StandardCalculator {
         this.result = 0;
     }
 
-    // ---------------- INTEGER OPERATIONS ----------------
-
     public void add(int a, int b) {
         setResult(a + b);
     }
@@ -38,8 +36,6 @@ public class StandardCalculator {
         setResult((double) a / b);
     }
 
-    // ---------------- DOUBLE OPERATIONS (OVERLOADED) ----------------
-
     public void add(double a, double b) {
         setResult(a + b);
     }
@@ -59,7 +55,7 @@ public class StandardCalculator {
         setResult(a / b);
     }
 
-    // ---------------- VERSION ----------------
+
 
     public static void getVersion() {
         System.out.println("Standard Calculator 1.0");

@@ -14,7 +14,7 @@ public class StandardCalculatorTest {
         standardCalculator = new StandardCalculator();
     }
 
-    // ----------------------- INTEGER TESTS -----------------------------
+
 
     @Test
     @DisplayName("Test Addition of Two Integers")
@@ -47,8 +47,6 @@ public class StandardCalculatorTest {
         double actualResult = standardCalculator.getResult();
         Assertions.assertEquals(5.0, actualResult);
     }
-
-    // -------------------- DOUBLE (FLOATING POINT) TESTS ----------------
 
     @Test
     @DisplayName("Test Addition of Two Doubles")
